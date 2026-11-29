@@ -40,16 +40,21 @@ class EstadoOrden:
         raise NotImplementedError
 
 
+def _texto_no_vacio(valor: object) -> bool:
+    """Valida texto obligatorio sin convertir tipos ni modificar el valor."""
+    return isinstance(valor, str) and bool(valor.strip())
+
+
 class Recepcion(EstadoOrden):
     def siguiente(self, orden):
-        if not all(isinstance(v, str) and v.strip() for v in (orden.numero, orden.cliente_id, orden.vehiculo_id)):
+        if not all(_texto_no_vacio(v) for v in (orden.numero, orden.cliente_id, orden.vehiculo_id)):
             raise TransicionInvalida("La orden requiere número, cliente y vehículo")
         return Estado.DIAGNOSTICO
 
 
 class Diagnostico(EstadoOrden):
     def siguiente(self, orden):
-        if not isinstance(orden.diagnostico, str) or not orden.diagnostico.strip():
+        if not _texto_no_vacio(orden.diagnostico):
             raise TransicionInvalida("Debe registrar el diagnóstico")
         return Estado.ESPERANDO_APROBACION
 
