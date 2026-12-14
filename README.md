@@ -115,6 +115,14 @@ No se presenta como una aplicación terminada. La implementación completa de lo
 
 **Próximo paso técnico:** pasar el Issue **#3 - Crear módulo de órdenes de trabajo** de **Listo** a **En curso** cuando comience su implementación y relacionar cada cambio de código con su Issue, commit y prueba correspondiente.
 
+## Validación automatizada e integración continua
+
+Se incorporó un primer componente ejecutable en Python para validar las transiciones del estado de las órdenes de trabajo. El módulo `src/ordenes/estado.py` aplica el flujo definido para el taller y rechaza estados desconocidos, saltos de etapas y retrocesos no autorizados. Las pruebas automatizadas se encuentran en `tests/test_estado_orden.py`.
+
+El flujo de **GitHub Actions** está definido en `.github/workflows/ci.yml`. Se ejecuta al enviar cambios a `main` o a ramas `feature/**`, y al abrir solicitudes de integración hacia `main`. En cada ejecución configura Python 3.11, 3.12 y 3.13, verifica la sintaxis y ejecuta las pruebas con `unittest`.
+
+Este componente constituye una primera implementación técnica de las reglas de estado; no implica que el sistema completo del taller esté terminado.
+
 ## Documentación del repositorio
 
 - [Requisitos](docs/REQUISITOS.md)
