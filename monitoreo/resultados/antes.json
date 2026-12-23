@@ -1,0 +1,41 @@
+{
+  "etiqueta": "antes",
+  "python": "3.14.4",
+  "sistema": "Windows",
+  "repeticiones": 30,
+  "mediciones": [
+    {
+      "ordenes": 100,
+      "mediana_ms": 1.542,
+      "minimo_ms": 1.431,
+      "maximo_ms": 2.411,
+      "us_por_transicion": 3.084,
+      "memoria_kib": 46.8,
+      "errores": 0,
+      "completadas": 3000,
+      "esperadas": 3000
+    },
+    {
+      "ordenes": 1000,
+      "mediana_ms": 14.318,
+      "minimo_ms": 13.782,
+      "maximo_ms": 17.106,
+      "us_por_transicion": 2.864,
+      "memoria_kib": 466.1,
+      "errores": 0,
+      "completadas": 30000,
+      "esperadas": 30000
+    },
+    {
+      "ordenes": 10000,
+      "mediana_ms": 156.746,
+      "minimo_ms": 142.232,
+      "maximo_ms": 276.997,
+      "us_por_transicion": 3.135,
+      "memoria_kib": 4658.4,
+      "errores": 0,
+      "completadas": 300000,
+      "esperadas": 300000
+    }
+  ]
+}
