@@ -17,6 +17,14 @@ class TransicionInvalida(ValueError):
     pass
 
 
+# Textos del historial preparados una sola vez. Se reutilizan en cada transición
+# para no volver a construir la misma cadena por cada orden.
+REGISTROS: dict[Estado, dict[Estado, str]] = {
+    origen: {destino: f"{origen.value} -> {destino.value}" for destino in Estado}
+    for origen in Estado
+}
+
+
 @dataclass
 class OrdenTrabajo:
     numero: str
@@ -30,7 +38,7 @@ class OrdenTrabajo:
 
     def avanzar(self) -> None:
         siguiente = ESTADOS[self.estado].siguiente(self)
-        self.historial.append(f"{self.estado.value} -> {siguiente.value}")
+        self.historial.append(REGISTROS[self.estado][siguiente])
         self.estado = siguiente
 
 
